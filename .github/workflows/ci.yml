@@ -26,7 +26,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build
-        run: ./gradlew --no-daemon build -x test
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon build -x test
 
       - uses: actions/upload-artifact@v4
         with:
